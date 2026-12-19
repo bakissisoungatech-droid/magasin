@@ -1,0 +1,186 @@
+/* src/css/StockOperationsPage.css */
+
+.stock-ops-page {
+  --so-bg: #f4f6f9;
+  --so-surface: #ffffff;
+  --so-border: #e2e8f0;
+  --so-text: #0f172a;
+  --so-muted: #64748b;
+  --so-accent: #0f766e;
+  --so-accent-hover: #115e59;
+  --so-warning-bg: #fef9c3;
+  --so-warning-border: #fde047;
+  --so-radius: 14px;
+  --so-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+
+  background: var(--so-bg);
+  color: var(--so-text);
+  min-height: calc(100vh - 56px);
+  padding: 20px 24px;
+  box-sizing: border-box;
+}
+
+.stock-ops-page *,
+.stock-ops-page *::before,
+.stock-ops-page *::after {
+  box-sizing: border-box;
+}
+
+/* En-tête de page */
+.stock-ops-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--so-border);
+}
+
+.stock-ops-title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* Toasts */
+.stock-ops-page .toast-container {
+  z-index: 1090;
+}
+
+.stock-ops-page .toast {
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.16);
+}
+
+/* Cartes sections (Expirations & Catalogue) */
+.stock-ops-page .card {
+  background: var(--so-surface);
+  border: 1px solid var(--so-border);
+  border-radius: var(--so-radius);
+  box-shadow: var(--so-shadow);
+  overflow: hidden;
+}
+
+.stock-ops-page .card.border-warning {
+  border-color: var(--so-warning-border) !important;
+}
+
+.stock-ops-page .card-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--so-border);
+  background: var(--so-surface);
+}
+
+.stock-ops-page .card-header.bg-warning-subtle {
+  background: var(--so-warning-bg) !important;
+  border-bottom-color: var(--so-warning-border);
+}
+
+/* Recherche produit */
+.stock-ops-search {
+  width: 220px;
+  max-width: 100%;
+  border-radius: 8px;
+  border-color: #cbd5e1;
+}
+
+.stock-ops-search:focus {
+  border-color: var(--so-accent);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+}
+
+/* Tableaux */
+.stock-ops-page .table thead th {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--so-muted);
+  white-space: nowrap;
+}
+
+.stock-ops-page .table tbody td {
+  vertical-align: middle;
+}
+
+/* Liste imbriquée des lots dans le catalogue */
+.stock-ops-lots-box {
+  margin-top: 8px;
+  padding-left: 10px;
+  border-left: 2px solid #cbd5e1;
+  font-weight: 400;
+}
+
+.stock-ops-lot-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px dashed #e2e8f0;
+  font-size: 0.82rem;
+}
+
+.stock-ops-lot-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+/* Boutons & badges cohérents avec le dashboard */
+.stock-ops-page .btn-primary {
+  background-color: var(--so-accent);
+  border-color: var(--so-accent);
+}
+
+.stock-ops-page .btn-primary:hover,
+.stock-ops-page .btn-primary:focus,
+.stock-ops-page .btn-primary:active {
+  background-color: var(--so-accent-hover) !important;
+  border-color: var(--so-accent-hover) !important;
+}
+
+.stock-ops-page .badge {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* Modales (édition produit, édition lot & approvisionnement multi-villes) */
+.stock-ops-modal-overlay {
+  background-color: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+.stock-ops-page .modal-content {
+  border: 0;
+  border-radius: var(--so-radius);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.22);
+}
+
+.stock-ops-page .modal-header {
+  border-bottom: 1px solid var(--so-border);
+  padding: 14px 18px;
+}
+
+.stock-ops-page .modal-footer {
+  border-top: 1px solid var(--so-border);
+  padding: 12px 18px;
+}
+
+/* Tableau de répartition par ville dans la modale d'appro */
+.stock-ops-repartition-table input[type='number'] {
+  max-width: 160px;
+}
+
+@media (max-width: 768px) {
+  .stock-ops-page {
+    padding: 12px;
+  }
+
+  .stock-ops-search {
+    width: 100%;
+  }
+}

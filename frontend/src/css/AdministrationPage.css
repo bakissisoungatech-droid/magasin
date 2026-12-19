@@ -1,0 +1,158 @@
+/* src/css/AdministrationPage.css */
+
+.admin-page {
+  --ad-bg: #f4f6f9;
+  --ad-surface: #ffffff;
+  --ad-border: #e2e8f0;
+  --ad-text: #0f172a;
+  --ad-muted: #64748b;
+  --ad-accent: #0f766e;
+  --ad-accent-hover: #115e59;
+  --ad-radius: 14px;
+  --ad-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+
+  background: var(--ad-bg);
+  color: var(--ad-text);
+  min-height: calc(100vh - 56px);
+  padding: 20px 24px;
+  box-sizing: border-box;
+}
+
+.admin-page *,
+.admin-page *::before,
+.admin-page *::after {
+  box-sizing: border-box;
+}
+
+.admin-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ad-border);
+}
+
+.admin-title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.admin-subtitle {
+  font-size: 0.84rem;
+  color: var(--ad-muted);
+}
+
+.admin-page .card {
+  background: var(--ad-surface);
+  border: 1px solid var(--ad-border);
+  border-radius: var(--ad-radius);
+  box-shadow: var(--ad-shadow);
+  overflow: hidden;
+}
+
+.admin-page .card-header {
+  background: var(--ad-surface);
+  border-bottom: 1px solid var(--ad-border);
+  padding: 12px 16px;
+}
+
+.admin-page .form-control:focus,
+.admin-page .form-select:focus {
+  border-color: var(--ad-accent);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+}
+
+.admin-page .form-check-input:checked {
+  background-color: var(--ad-accent);
+  border-color: var(--ad-accent);
+}
+
+.admin-page .btn-primary {
+  background-color: var(--ad-accent);
+  border-color: var(--ad-accent);
+}
+
+.admin-page .btn-primary:hover,
+.admin-page .btn-primary:focus,
+.admin-page .btn-primary:active {
+  background-color: var(--ad-accent-hover) !important;
+  border-color: var(--ad-accent-hover) !important;
+}
+
+/* Chips villes */
+.admin-ville-chip {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.82rem;
+}
+
+.admin-ville-edit-input {
+  width: 150px;
+  border-radius: 8px;
+}
+
+/* Tableaux & logos */
+.admin-page .table thead th {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ad-muted);
+  white-space: nowrap;
+}
+
+.admin-page .table tbody td {
+  vertical-align: middle;
+}
+
+.admin-struct-logo {
+  width: 24px;
+  height: 24px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-right: 8px;
+  border: 1px solid var(--ad-border);
+}
+
+.admin-logo-preview {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--ad-border);
+}
+
+/* Modales React */
+.admin-modal-overlay {
+  background-color: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+.admin-page .modal-content {
+  border: 0;
+  border-radius: var(--ad-radius);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.22);
+}
+
+.admin-page .modal-header {
+  border-bottom: 1px solid var(--ad-border);
+  padding: 14px 18px;
+}
+
+.admin-page .modal-footer {
+  border-top: 1px solid var(--ad-border);
+  padding: 12px 18px;
+}
+
+@media (max-width: 768px) {
+  .admin-page {
+    padding: 12px;
+  }
+}
